@@ -1,0 +1,61 @@
+# .NET build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+artifacts/
+publish/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.pubxml.user
+
+# VS Code (keep the files worth sharing with the team)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Test and coverage results
+[Tt]est[Rr]esult*/
+coverage*/
+*.coverage
+*.coveragexml
+*.trx
+
+# NuGet packages
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+# Logs and temporary files
+*.log
+[Ll]ogs/
+*.tmp
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+
+# Other tools team members may use
+node_modules/
+__pycache__/
+.venv/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

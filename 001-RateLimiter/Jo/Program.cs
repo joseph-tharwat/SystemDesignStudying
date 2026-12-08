@@ -1,4 +1,5 @@
 
+using RateLimeter;
 using System.Threading.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,21 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-builder.Services.AddRateLimiter(options =>
-{
-    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(httpContext =>
-        RateLimitPartition.GetFixedWindowLimiter(
-            partitionKey: httpContext.Connection.RemoteIpAddress?.ToString()?? "unknoun", //limit each user/ip
-            factory: _ => new FixedWindowRateLimiterOptions
-            {
-                PermitLimit = 3, //no of requests
-                QueueLimit = 1, // if the request will wait not automatic rejected
-                Window = TimeSpan.FromSeconds(10) // time window
-            }));
-
-    options.OnRejected = async (context, _)=> await context.HttpContext.Response.WriteAsync("Too many requests. Please try again later.");
-});
+builder.Services.RateLimiterConfig();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

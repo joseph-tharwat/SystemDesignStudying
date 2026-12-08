@@ -49,3 +49,20 @@ http://dev-josepht:7074/Hello/HelloSlidingWindow
 Once the limit is exceeded, the gateway returns `429 Too Many Requests`.
 
 > In production it must block direct external access to `HelloService`, otherwise clients can bypass the rate limits.
+
+
+## Run with Docker
+
+From the `SeperatedRateLimiter` folder (where `docker-compose.yml` is), build and start the containers:
+
+```bash
+docker compose up -d --build
+```
+
+Then test using curl:
+
+```bash
+curl -i http://localhost:5000/Hello/HelloSlidingWindow
+```
+
+Run it several times quickly. Once the limit is exceeded, the response is `429 Too Many Requests`.

@@ -22,11 +22,11 @@ builder.Services.AddRateLimiter(options =>
         opt.QueueLimit = 0;
     });
 
-    // Status code 429
+    // Status code 429 for too many requests
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
 
-    // Customize the response
-    options.OnRejected = async (context, _) =>
+    // Customize the response 
+    options.OnRejected = async (context,_) =>
     {
         await context.HttpContext.Response.WriteAsJsonAsync("Too many requests. Please try again later.");
     };

@@ -31,6 +31,13 @@ builder.Services.AddRateLimiter(options =>
         await context.HttpContext.Response.WriteAsJsonAsync("Too many requests. Please try again later.");
     };
 
+    // adding FixedWindow with policy - per IP address
+    //options.AddPolicy("IPBased"
+        
+        
+        
+    //    );
+
 });
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi

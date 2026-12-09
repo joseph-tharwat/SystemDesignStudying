@@ -1,0 +1,55 @@
+using Microsoft.AspNetCore.RateLimiting;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+
+builder.Services.AddScoped<RateLimiter.Services.ProductService>();
+builder.Services.AddControllers();
+builder.Services.AddRateLimiter(options =>
+{
+    options.AddFixedWindowLimiter("fixed", opt =>
+    {
+        opt.PermitLimit = 5;
+        opt.Window = TimeSpan.FromSeconds(10);
+        opt.QueueLimit = 0;
+    });
+    options.AddTokenBucketLimiter("TokenBucket", opt =>
+    {
+        opt.TokenLimit = 5;
+        opt.ReplenishmentPeriod = TimeSpan.FromSeconds(10);
+        opt.TokensPerPeriod = 2;
+        opt.QueueLimit = 0;
+    });
+
+    // Status code 429
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    // Customize the response
+    options.OnRejected = async (context, _) =>
+    {
+        await context.HttpContext.Response.WriteAsJsonAsync("Too many requests. Please try again later.");
+    };
+
+});
+
+// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+builder.Services.AddOpenApi();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+}
+
+app.UseHttpsRedirection();
+
+app.UseRateLimiter();
+
+app.UseAuthorization();
+
+app.MapControllers();
+
+app.Run();

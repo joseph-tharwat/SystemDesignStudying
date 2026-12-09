@@ -26,7 +26,7 @@ builder.Services.AddRateLimiter(options =>
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
 
     // Customize the response
-    options.OnRejected = async (context, _) =>
+    options.OnRejected = async (context,_) =>
     {
         await context.HttpContext.Response.WriteAsJsonAsync("Too many requests. Please try again later.");
     };

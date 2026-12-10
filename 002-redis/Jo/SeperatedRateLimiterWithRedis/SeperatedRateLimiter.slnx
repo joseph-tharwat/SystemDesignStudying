@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ApiGetway/ApiGateway.csproj" />
+  <Project Path="HelloService/HelloService.csproj" />
+</Solution>

@@ -8,7 +8,7 @@ services:
       - "5000:8080"
     environment:
       - ReverseProxy__Clusters__hello-api__Destinations__apis__Address=http://hello:8080
-      - ConnectionStrings__Redis=redis:6379
+      - ConnectionStrings__Redis=redis:6379,password=123
     depends_on:
       - hello
       - redis
@@ -19,10 +19,11 @@ services:
       - "5001:8080"
     environment:
       - ReverseProxy__Clusters__hello-api__Destinations__apis__Address=http://hello:8080
-      - ConnectionStrings__Redis=redis:6379
+      - ConnectionStrings__Redis=redis:6379,password=${REDIS_PASSWORD}
     depends_on:
       - hello
       - redis
 
   redis:
     image: redis:7-alpine
+    command: redis-server --requirepass ${REDIS_PASSWORD}

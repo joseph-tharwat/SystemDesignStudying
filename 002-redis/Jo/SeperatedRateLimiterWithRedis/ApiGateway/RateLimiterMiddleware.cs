@@ -64,7 +64,7 @@ namespace RateLimeter
                     key => new RedisSlidingWindowRateLimiterOptions
                     {
                         ConnectionMultiplexerFactory = () => redis,
-                        PermitLimit = 5,
+                        PermitLimit = 3,
                         Window = TimeSpan.FromSeconds(12)
                     }
                 )

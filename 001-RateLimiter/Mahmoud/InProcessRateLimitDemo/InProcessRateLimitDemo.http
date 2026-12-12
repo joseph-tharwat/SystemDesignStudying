@@ -1,0 +1,11 @@
+@InProcessRateLimitDemo_HostAddress = http://localhost:5018
+
+GET {{InProcessRateLimitDemo_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{InProcessRateLimitDemo_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

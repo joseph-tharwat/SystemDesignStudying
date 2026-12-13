@@ -16,7 +16,8 @@ namespace RateLimiter.Controllers
         }
 
         [HttpGet]
-        [EnableRateLimiting("fixed")]
+        //[EnableRateLimiting("fixed")]
+        //[EnableRateLimiting("IPBased")]
         public IActionResult GetAll()
         {
             var products = _productService.GetAll();
@@ -24,7 +25,7 @@ namespace RateLimiter.Controllers
         }
 
         [HttpGet("{id}")]
-        [EnableRateLimiting("TokenBucket")]
+        //[EnableRateLimiting("TokenBucket")]
         public IActionResult GetById(int id)
         {
             var product = _productService.GetById(id);

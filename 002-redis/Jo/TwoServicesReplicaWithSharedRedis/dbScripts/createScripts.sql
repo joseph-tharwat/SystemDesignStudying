@@ -1,6 +1,9 @@
 CREATE DATABASE ShopDb;
 GO
 
+USE ShopDb;
+GO
+
 CREATE TABLE dbo.Products (
         Id    INT           NOT NULL PRIMARY KEY,
         Name  NVARCHAR(100) NOT NULL,

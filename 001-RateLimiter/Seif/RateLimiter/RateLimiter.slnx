@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ApiGateway/ApiGateway.csproj" Id="df0fdd65-051b-4ca7-89ca-2d55533709e7" />
+  <Project Path="RateLimiter/RateLimiter.csproj" />
+</Solution>

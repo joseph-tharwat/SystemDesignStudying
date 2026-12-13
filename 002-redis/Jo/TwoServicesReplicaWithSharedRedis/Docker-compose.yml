@@ -1,0 +1,18 @@
+services:
+  simple-service:
+    build: ./SimpleService/SimpleSerive
+    ports:
+      - "5000:8080"
+    environment:
+      - ConnectionStrings__redis=redis:6379
+      - ConnectionStrings__DB=Server=db;Database=ShopDb;User Id=sa;Password=123;TrustServerCertificate=True;
+    depends_on:
+      - redis
+      - db
+
+  redis:
+    image: redis:7-alpine
+  
+  db:
+    build: ./dbScripts
+    

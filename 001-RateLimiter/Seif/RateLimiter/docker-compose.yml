@@ -1,0 +1,16 @@
+services:
+  product-api:
+    build: ./RateLimiter
+    container_name: product-api
+    expose:
+      - "8080" 
+  
+  api-gateway:
+    build: ./ApiGateway
+    container_name: api-gateway
+    ports: 
+      - "5000:8080"
+    environment:
+      - ReverseProxy__Clusters__Product-Cluster__Destinations__product__Address=http://product-api:8080
+    depends_on: 
+      - product-api

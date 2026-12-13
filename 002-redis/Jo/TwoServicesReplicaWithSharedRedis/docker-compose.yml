@@ -1,5 +1,6 @@
 services:
   simple-service:
+    image: simple
     build: ./SimpleService/SimpleSerive
     ports:
       - "5000:8080"
@@ -9,9 +10,12 @@ services:
     depends_on:
       - redis
       - db
+    deploy:
+      replicas: 2
 
   redis:
     image: redis:7-alpine
   
   db:
+    image: db
     build: ./dbScripts

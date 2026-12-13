@@ -17,7 +17,7 @@ namespace SimpleSerive.Controllers
             var cachedResult = await cache.GetStringAsync(key);
             if (cachedResult is not null)
             {
-                return Ok("cached value=" + cachedResult);
+                return Ok("replica id="+Environment.MachineName.ToString() + " cached value=" + cachedResult);
             }
 
             try
@@ -35,7 +35,7 @@ namespace SimpleSerive.Controllers
                 {
                     AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(15)
                 });
-                return Ok("DB value=" + Convert.ToDecimal(result).ToString());
+                return Ok("replica id="+Environment.MachineName.ToString()  + " DB value=" + Convert.ToDecimal(result).ToString());
             }
             catch (Exception ex)
             {

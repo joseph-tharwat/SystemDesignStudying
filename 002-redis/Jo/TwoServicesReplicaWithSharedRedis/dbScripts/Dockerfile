@@ -2,8 +2,9 @@ FROM mcr.microsoft.com/mssql/server:2022-latest
 WORKDIR /scripts
 COPY createScripts.sql .
 
+ARG DB_PASS
 ENV ACCEPT_EULA=Y
-ENV MSSQL_SA_PASSWORD=YourStrong!Passw0rd
+ENV MSSQL_SA_PASSWORD=$DB_PASS
 
 RUN /opt/mssql/bin/sqlservr & \
     sleep 30 && \

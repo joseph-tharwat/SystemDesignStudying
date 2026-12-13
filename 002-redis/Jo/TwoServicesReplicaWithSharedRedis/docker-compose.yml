@@ -5,8 +5,8 @@ services:
     ports:
       - "5000:8080"
     environment:
-      - ConnectionStrings__redis=redis:6379
-      - ConnectionStrings__DB=Server=db;Database=ShopDb;User Id=sa;Password=YourStrong!Passw0rd;TrustServerCertificate=True;
+      - ConnectionStrings__redis=redis:6379,password=${REDIS_PASSWORD}
+      - ConnectionStrings__DB=Server=db;Database=ShopDb;User Id=sa;Password=${DB_PASSWORD};TrustServerCertificate=True;
     depends_on:
       - redis
       - db
@@ -15,7 +15,11 @@ services:
 
   redis:
     image: redis:7-alpine
+    command: redis-server --requirepass ${REDIS_PASSWORD}
   
   db:
     image: db
-    build: ./dbScripts
+    build: 
+      context: ./dbScripts
+      args:
+        DB_PASS: ${DB_PASSWORD}

@@ -17,18 +17,14 @@ Client ──► localhost:5000 ──► simple-service replicas ──► Redi
 
 ## Run with Docker Swarm
 
+deploy.sh is a simple script that build and init the swarm then deploy the stack.
 From the parent folder (where `docker-compose.yml` is):
 
 ```bash
-docker compose build
-docker swarm init
-docker stack deploy -c docker-compose.yml products
+bash deploy.sh  
 ```
 
-- `docker compose build` builds the images. `docker stack deploy` can't build them, so this step is required.
-- `docker swarm init` is needed once per machine. If it complains about several IP addresses, use `docker swarm init --advertise-addr 127.0.0.1`.
-- `products` is the stack name. Its services are named `products_simple-service`, `products_redis` and `products_db`.
-
+And to see the srvicess:
 
 ```bash
 docker stack services products

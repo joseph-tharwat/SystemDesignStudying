@@ -8,9 +8,9 @@ namespace RateLimeter.Controllers
     [Route("[controller]/[action]")]
     public class HelloController : ControllerBase
     {
-        public ActionResult<string> Hello()
+        public async Task<ActionResult<string>> Hello()
         {
-            return "Hello world \n";
+            return Environment.MachineName.ToString() + " Hello world \n";
         }
     }
 }
